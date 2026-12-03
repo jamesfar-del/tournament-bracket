@@ -38,7 +38,55 @@ class State:
     round_number: int          
     champion: str              
     tournament_started: bool   
-    tournament_name: str       
+    tournament_name: str 
+    
+# Styling helper functions
+def style_input(component):
+    """Give a TextBox or SelectBox a blue border and light-blue background."""
+    component = change_border(component, INPUT_BORDER)
+    component = change_background_color(component, INPUT_BACKGROUND)
+    component = change_padding(component, "6px")
+    return component
+
+
+def style_button(component):
+    """Give a Button a solid blue background with bold white text."""
+    component = change_background_color(component, BUTTON_BACKGROUND)
+    component = change_color(component, BUTTON_TEXT)
+    component = change_padding(component, "8px 16px")
+    return bold(component)
+
+
+def label(words: str):
+    """Return bold text used to label an input box."""
+    return bold(Text(words))
+
+
+def entry_content(error: str) -> list:
+    """Build the team entry form. `error` is shown at the top if not empty."""
+    content = [
+        Header("Enter Your Teams"),
+        Text("Type a name for your tournament and for each of the four teams. "
+             "Every team needs a different name (for example: Lions, Tigers, "
+             "Bears, Wolves)."),
+    ]
+    if error != "":
+        content.append(change_color(bold(Text(error)), "red"))
+    content.extend([
+        label("Tournament name:"),
+        style_input(TextBox("tournament_name", DEFAULT_TOURNAMENT_NAME)),
+        label("Team 1:"),
+        style_input(TextBox("team1", "")),
+        label("Team 2:"),
+        style_input(TextBox("team2", "")),
+        label("Team 3:"),
+        style_input(TextBox("team3", "")),
+        label("Team 4:"),
+        style_input(TextBox("team4", "")),
+        style_button(Button("Generate matchups", generate_matchups)),
+        style_button(Button("Back to home", index)),
+    ])
+    return content
 
 # Helper functions
 def all_names_entered(names: list[str]) -> bool:

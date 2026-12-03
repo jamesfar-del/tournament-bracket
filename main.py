@@ -10,16 +10,6 @@ Run with:  python tournament_bracket.py
 from dataclasses import dataclass
 from drafter import *
 
-set_website_title("Tournament Bracket Maker")
-
-set_site_information(
-    author="James Farley",
-    description="A website for creating and running a four-team sports tournament.",
-    sources="",
-    planning="",
-    links=["https://github.com/jamesfar-del/tournament-bracket"]
-)
-
 # Global constants
 SEMIFINAL_ROUND = 1
 CHAMPIONSHIP_ROUND = 2
@@ -38,9 +28,8 @@ class State:
     round_number: int          
     champion: str              
     tournament_started: bool   
-    tournament_name: str 
-    
-# Styling helper functions
+    tournament_name: str       
+
 def style_input(component):
     """Give a TextBox or SelectBox a blue border and light-blue background."""
     component = change_border(component, INPUT_BORDER)
@@ -61,7 +50,7 @@ def label(words: str):
     """Return bold text used to label an input box."""
     return bold(Text(words))
 
-
+#Styling helper functions
 def entry_content(error: str) -> list:
     """Build the team entry form. `error` is shown at the top if not empty."""
     content = [
